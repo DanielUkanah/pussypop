@@ -4,6 +4,7 @@ import ColourSelector from './ColourSelector.jsx';
 import ProgressBar from './ProgressBar.jsx';
 import CompletionScreen from './CompletionScreen.jsx';
 import { requestMotionPermission, useMotionDetector } from './MotionDetector.js';
+import { unlockAudio, playBurst } from './sound.js';
 import { CHALLENGE_SECONDS, COMPLETION_LINES, MOTION, THEMES } from '../config.js';
 
 // phase: idle → asking → playing → done
@@ -34,6 +35,7 @@ export default function GameController() {
       if (playing && fallback) intensityRef.current += 4.5; // tap = shake
       return;
     }
+    unlockAudio();
     setPhase('asking');
     const result = await requestMotionPermission();
     progressRef.current = 0;
@@ -75,7 +77,8 @@ export default function GameController() {
         setMessage(COMPLETION_LINES[Math.floor(Math.random() * COMPLETION_LINES.length)]);
         movingRef.current = false;
         setMoving(false);
-        if (navigator.vibrate) navigator.vibrate([60, 40, 120]);
+        playBurst();
+        if (navigator.vibrate) navigator.vibrate([30, 30, 30, 30, 40, 30, 250]);
         setPhase('done');
         return;
       }

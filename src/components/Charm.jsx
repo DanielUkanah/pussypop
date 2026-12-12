@@ -37,7 +37,7 @@ export default function Charm({ theme, energyRef, celebrating, onTap, disabled }
   return (
     <button
       type="button"
-      className={`charm ${celebrating ? 'charm--party' : ''}`}
+      className={`charm ${celebrating ? 'charm--burst' : ''}`}
       onClick={onTap}
       disabled={disabled}
       aria-label="Tap to start"
